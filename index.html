@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Teams Activity & Chat Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Top Nav App Bar (Simulated based on image 3/4) -->
+    <header class="top-app-bar">
+        <div class="top-bar-left">
+            <button id="menu-toggle" style="background: transparent; border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 4px; margin-right: 8px;">
+                <span class="material-symbols-outlined" style="font-size: 24px;">menu</span>
+            </button>
+            <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+                <img src="logo.webp" alt="Logo" class="app-logo" style="height: 24px; object-fit: contain; margin-left: 8px;">
+            </a>
+        </div>
+        <div class="top-bar-center">
+            <div class="search-bar">
+                <span class="material-symbols-outlined search-icon">search</span>
+                <input type="text" placeholder="Search (Ctrl+Alt+E)">
+            </div>
+        </div>
+        <div class="top-bar-right">
+            <span class="material-symbols-outlined icon">more_horiz</span>
+            <div class="profile-dropdown-container action-dropdown-container">
+                <div class="top-avatar" id="profile-avatar-btn">
+                    <span class="avatar-text" id="top-avatar-text">VK</span>
+                    <span class="status-indicator online"></span>
+                </div>
+                <!-- Profile Menu -->
+                <div class="dropdown-menu profile-menu" id="profile-dropdown">
+                    <div class="profile-header">
+                        <div class="top-avatar large-avatar" style="width: 48px; height: 48px; font-size: 18px;">
+                            <span class="avatar-text" id="menu-avatar-text">AR</span>
+                            <span class="status-indicator online" style="width: 14px; height: 14px; bottom: 0;"></span>
+                        </div>
+                        <div class="profile-info">
+                            <div class="profile-name" id="menu-profile-name">Alex Rivera</div>
+                            <div class="profile-status">Available</div>
+                            <div class="profile-status-action">Set status message</div>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span>Settings</span>
+                    </div>
+                    <div class="dropdown-item">
+                        <span class="material-symbols-outlined">verified_user</span>
+                        <span>Manage account</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" id="sign-out-btn" style="cursor: pointer;">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span>Sign out</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Global Loader -->
+    <div id="global-loader" class="global-loader">
+        <div class="loader-content">
+            <img src="logo.webp" alt="Loading..." class="loader-logo">
+            <div class="spinner"></div>
+            <p class="loader-text">Loading...</p>
+        </div>
+    </div>
+    <div class="app-container">
+        <!-- App Rail -->
+        <nav class="app-rail collapsed">
+            <div class="rail-item active" data-target="activity">
+                <div class="icon-container">
+                    <span class="material-symbols-outlined">notifications</span>
+                </div>
+                <span class="rail-label">Activity</span>
+            </div>
+            <div class="rail-item" data-target="chat">
+                <div class="icon-container"><span class="material-symbols-outlined">chat</span></div>
+                <span class="rail-label">Chat</span>
+            </div>
+            <div class="rail-item" data-target="teams">
+                <div class="icon-container"><span class="material-symbols-outlined">group</span></div>
+                <span class="rail-label">Teams</span>
+            </div>
+            <div class="rail-item" data-target="calendar">
+                <div class="icon-container"><span class="material-symbols-outlined">calendar_month</span></div>
+                <span class="rail-label">Calendar</span>
+            </div>
+            <div class="rail-item" data-target="calls">
+                <div class="icon-container"><span class="material-symbols-outlined">call</span></div>
+                <span class="rail-label">Calls</span>
+            </div>
+            <div class="rail-item" data-target="onedrive">
+                <div class="icon-container"><span class="material-symbols-outlined">cloud</span></div>
+                <span class="rail-label">OneDrive</span>
+            </div>
+            <div class="rail-item" data-target="copilot">
+                <div class="icon-container"><span class="material-symbols-outlined">diamond</span></div>
+                <span class="rail-label">Copilot</span>
+            </div>
+            <div class="rail-item" style="margin-top: auto;">
+                <div class="icon-container"><span class="material-symbols-outlined">more_horiz</span></div>
+            </div>
+            <div class="rail-item" data-target="apps" style="margin-top: 12px; margin-bottom: 12px;">
+                <div class="icon-container"><span class="material-symbols-outlined">add_box</span></div>
+                <span class="rail-label">Apps</span>
+            </div>
+        </nav>
+
+        <!-- Sidebar: Activity Feed -->
+        <aside class="panel-sidebar" id="activity-sidebar">
+            <div class="panel-header">
+                <h2>Activity</h2>
+                <div class="panel-actions">
+                    <span class="material-symbols-outlined icon">more_horiz</span>
+                    <span class="material-symbols-outlined icon" style="font-size: 20px;"
+                        id="activity-filter-btn">filter_list</span>
+                </div>
+            </div>
+            <div class="filter-chips" id="activity-filter-chips">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="unread">Unread</button>
+                <button class="filter-chip" data-filter="mention">@Mentions</button>
+                <button class="filter-chip" data-filter="tag">Tag mentions</button>
+            </div>
+
+            <div class="feed-list" id="activity-list">
+                <div class="feed-item" data-id="1" data-type="group">
+                    <div class="avatar-wrapper">
+                        <div class="avatar" style="background-color: #d8b4e2; color: #000;">SJ</div>
+                        <div class="badge-icon icon-purple"><span class="material-symbols-outlined">group_add</span>
+                        </div>
+                    </div>
+                    <div class="feed-content">
+                        <div class="feed-title"><strong class="sender">Sarah Jenkins</strong> added you to Design Team
+                        </div>
+                        <div class="feed-time">3/5</div>
+                    </div>
+                </div>
+
+                <div class="feed-item active-item unread" data-id="2" data-type="mention">
+                    <div class="avatar-wrapper">
+                        <div class="avatar" style="background-color: #f27294; color: #000;">MC</div>
+                        <div class="badge-icon icon-reaction">😮</div>
+                    </div>
+                    <div class="feed-content">
+                        <div class="feed-title"><strong class="sender">Michael Chen</strong> reacted to your message
+                        </div>
+                        <div class="feed-preview">Hey Alex, could you review the new project proposal?</div>
+                        <div class="feed-context">In chat with you</div>
+                        <div class="feed-time">3/5</div>
+                    </div>
+                </div>
+
+                <div class="feed-item unread" data-id="3" data-type="tag">
+                    <div class="avatar-wrapper">
+                        <div class="avatar" style="background-color: #fcd34d; color: #000;">ED</div>
+                        <div class="badge-icon icon-blue"><span class="material-symbols-outlined">chat</span></div>
+                    </div>
+                    <div class="feed-content">
+                        <div class="feed-title"><strong class="sender">Emily Davis</strong> posted a new message in
+                            <span class="mention">@Design</span>
+                        </div>
+                        <div class="feed-preview">I've updated the design spec on the wiki.</div>
+                        <div class="feed-context">Marketing > Design</div>
+                        <div class="feed-time">3/2</div>
+                    </div>
+                </div>
+
+                <div class="feed-item" data-id="4" data-type="reaction">
+                    <div class="avatar-wrapper">
+                        <div class="avatar" style="background-color: #fca5a5; color: #000;">DW</div>
+                        <div class="badge-icon icon-reaction">👍</div>
+                    </div>
+                    <div class="feed-content">
+                        <div class="feed-title"><strong class="sender">David Wilson</strong> reacted to your message
+                        </div>
+                        <div class="feed-preview">Check out this great article on AI in design.</div>
+                        <div class="feed-context">In chat with you</div>
+                        <div class="feed-time">2/26</div>
+                    </div>
+                </div>
+
+                <div class="feed-item" data-id="5">
+                    <div class="avatar-wrapper">
+                        <div class="avatar" style="background-color: #fcd34d; color: #000;">ED</div>
+                        <div class="badge-icon icon-blue"><span class="material-symbols-outlined">chat</span></div>
+                    </div>
+                    <div class="feed-content">
+                        <div class="feed-title"><strong class="sender">Emily Davis</strong> posted a new message
+                        </div>
+                        <div class="feed-preview">Does anyone have updates for today's scrum?</div>
+                        <div class="feed-context">Marketing > Design</div>
+                        <div class="feed-time">2/26</div>
+                    </div>
+                </div>
+
+                <!-- Empty States for Activity Feed -->
+                <div class="empty-state" id="empty-state-unread" style="display: none;">
+                    <div class="empty-state-icon">
+                        <img src="https://statics.teams.cdn.office.net/evergreen-assets/personalization/activity-caught-up.png"
+                            alt="Caught up" style="width: 140px; margin-bottom: 24px;">
+                    </div>
+                    <h3>You're all caught up</h3>
+                    <p>Turn off unread to see everything.</p>
+                </div>
+
+                <div class="empty-state" id="empty-state-mentions" style="display: none;">
+                    <p>We didn't find any matches.</p>
+                </div>
+        </aside>
+
+        <!-- Sidebar: Chat List -->
+        <aside class="panel-sidebar" id="chat-sidebar" style="display: none;">
+            <div class="panel-header">
+                <h2>Chat</h2>
+                <div class="panel-actions">
+                    <span class="material-symbols-outlined icon" id="chat-header-more">more_horiz</span>
+                    <span class="material-symbols-outlined icon" id="chat-header-search">search</span>
+                    <span class="material-symbols-outlined icon" id="chat-header-new"
+                        style="font-size: 20px;">edit_square</span>
+                </div>
+            </div>
+
+            <div class="filter-chips" id="chat-filter-chips">
+                <button class="filter-chip active" data-filter="all" style="padding: 4px 10px; font-size: 11px;">All</button>
+                <button class="filter-chip" data-filter="unread" style="padding: 4px 10px; font-size: 11px;">Unread</button>
+                <button class="filter-chip" data-filter="channels" style="padding: 4px 10px; font-size: 11px;">Channels</button>
+                <button class="filter-chip" data-filter="chats" style="padding: 4px 10px; font-size: 11px;">Chats</button>
+                <button class="filter-chip" data-filter="meetings" style="padding: 4px 10px; font-size: 11px;">Meeting chats</button>
+            </div>
+
+            <div class="chat-features">
+                <div class="feature-item">
+                    <span class="material-symbols-outlined icon">filter_none</span>
+                    <span class="label">Copilot</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-outlined icon">alternate_email</span>
+                    <span class="label">Mentions</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-outlined icon">forum</span>
+                    <span class="label">Followed threads</span>
+                </div>
+            </div>
+
+            <div class="chat-section">
+                <div class="section-header" id="favorites-header">
+                    <span class="material-symbols-outlined icon-small toggle-icon">chevron_right</span>
+                    <span class="title">Favorites</span>
+                </div>
+                <!-- Hidden by default as per screenshot -->
+                <div class="activity-list chat-scroll-list" id="favorites-list" style="display: none; flex: initial;">
+                    <div class="chat-list-item">
+                        <div class="avatar" style="background-color: #5b5fc7; color: #fff;">AR</div>
+                        <div class="chat-desc">Alex Rivera (You)</div>
+                    </div>
+                    <div class="chat-list-item">
+                        <div class="avatar" style="background-color: #f27294; color: #000;">MC<span class="status-indicator online"></span></div>
+                        <div class="chat-desc">Michael Chen</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-section" style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+                <div class="section-header" id="chats-header">
+                    <span class="material-symbols-outlined icon-small toggle-icon">expand_more</span>
+                    <span class="title">Chats</span>
+                </div>
+
+                <div class="activity-list chat-scroll-list" id="chats-list">
+                    <div class="chat-list-item" data-type="chat">
+                        <div class="avatar" style="background-color: #f7d6e0; color: #000;">SM</div>
+                        <div class="chat-desc">Sophia Martinez</div>
+                    </div>
+                    <div class="chat-list-item" data-type="channel">
+                        <div class="avatar" style="background-color: #d1d5db; color: #000;">DS</div>
+                        <div class="chat-desc">Daily Scrum</div>
+                    </div>
+                    <div class="chat-list-item">
+                        <img class="avatar" src="https://ui-avatars.com/api/?name=Michael+Chen&background=random"
+                            alt="MC">
+                        <div class="chat-desc">Michael Chen</div>
+                    </div>
+                    <div class="chat-list-item active-chat unread" data-type="chat">
+                        <div class="avatar" style="background-color: #d8b4e2; color: #000;">CT<span
+                                class="status-indicator online"></span></div>
+                        <div class="chat-desc bold-text">Chris Taylor</div>
+                    </div>
+                    <div class="chat-list-item">
+                        <div class="avatar" style="background-color: #fca5a5; color: #000;">DW</div>
+                        <div class="chat-desc">David Wilson</div>
+                    </div>
+                    <div class="chat-list-item">
+                        <div class="avatar" style="background-color: #86efac; color: #000;">JS</div>
+                        <div class="chat-desc">Jordan Smith</div>
+                    </div>
+                    <div class="chat-list-item">
+                        <div class="avatar" style="background-color: #fef08a; color: #000;">OB<span
+                                class="status-indicator away"></span></div>
+                        <div class="chat-desc">Olivia Brown</div>
+                    </div>
+                    <div class="chat-list-item" data-type="meeting">
+                        <div class="avatar" style="background-color: #fcd34d; color: #000;">ED<span
+                                class="status-indicator online"></span></div>
+                        <div class="chat-desc">Emily Davis</div>
+                    </div>
+                    <div class="chat-list-item">
+                        <div class="avatar" style="background-color: #fca5a5; color: #000;">NW<span
+                                class="status-indicator online"></span></div>
+                        <div class="chat-desc">Noah Wilson</div>
+                    </div>
+                    <div class="chat-list-item">
+                        <div class="avatar" style="background-color: #fff; color: #000;"><img
+                                src="https://ui-avatars.com/api/?name=Noah+Wilson&background=random"
+                                style="width:100%; border-radius:50%;" alt="NW"></div>
+                        <div class="chat-desc">Noah Wilson</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                Teams and channels
+            </div>
+        </aside>
+
+        <!-- Sidebar: Calendar Mini view -->
+        <aside class="panel-sidebar" id="calendar-sidebar"
+            style="display: none; width: 280px; flex-shrink: 0; background-color: var(--bg-surface);">
+            <div class="panel-header" style="flex-direction: column; align-items: flex-start; padding: 16px;">
+                <h1 style="font-size: 18px; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">Calendar
+                </h1>
+
+                <div class="year-selector" id="year-toggle"
+                    style="display: flex; align-items: center; gap: 8px; cursor: pointer; width: 100%; margin-bottom: 16px;">
+                    <span class="material-symbols-outlined" id="year-chevron"
+                        style="font-size: 20px;">expand_more</span>
+                    <span id="year-val" style="font-size: 18px; font-weight: 700; flex: 1;">2026</span>
+                    <div style="display: flex; gap: 12px; color: var(--text-secondary);">
+                        <span class="material-symbols-outlined" id="year-up"
+                            style="font-size: 20px;">arrow_upward</span>
+                        <span class="material-symbols-outlined" id="year-down"
+                            style="font-size: 20px;">arrow_downward</span>
+                    </div>
+                </div>
+
+                <!-- Month Grid (Initially Hidden or Shown based on toggle) -->
+                <div id="month-grid"
+                    style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin-bottom: 16px;">
+                    <div class="month-item active-month">Jan</div>
+                    <div class="month-item">Feb</div>
+                    <div class="month-item">Mar</div>
+                    <div class="month-item">Apr</div>
+                    <div class="month-item">May</div>
+                    <div class="month-item">Jun</div>
+                    <div class="month-item">Jul</div>
+                    <div class="month-item">Aug</div>
+                    <div class="month-item">Sep</div>
+                    <div class="month-item">Oct</div>
+                    <div class="month-item">Nov</div>
+                    <div class="month-item">Dec</div>
+                </div>
+
+                <div class="mini-calendar" id="mini-calendar-days-view" style="width: 100%; display: none;">
+                    <div class="mini-calendar-days"
+                        style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; color: var(--text-secondary); margin-bottom: 8px;">
+                        <div>S</div>
+                        <div>M</div>
+                        <div>T</div>
+                        <div>W</div>
+                        <div>T</div>
+                        <div>F</div>
+                        <div>S</div>
+                    </div>
+                    <div class="mini-calendar-grid"
+                        style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; gap: 4px;">
+                        <div style="color: var(--text-muted);">22</div>
+                        <div style="color: var(--text-muted);">23</div>
+                        <div style="color: var(--text-muted);">24</div>
+                        <div style="color: var(--text-muted);">25</div>
+                        <div style="color: var(--text-muted);">26</div>
+                        <div style="color: var(--text-muted);">27</div>
+                        <div style="color: var(--text-muted);">28</div>
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div
+                            style="background-color: var(--accent-color); color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div>9</div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                        <div>13</div>
+                        <div>14</div>
+                        <div>15</div>
+                        <div>16</div>
+                        <div>17</div>
+                        <div>18</div>
+                        <div>19</div>
+                        <div>20</div>
+                        <div>21</div>
+                        <div>22</div>
+                        <div>23</div>
+                        <div>24</div>
+                        <div>25</div>
+                        <div>26</div>
+                        <div>27</div>
+                        <div>28</div>
+                        <div>29</div>
+                        <div>30</div>
+                        <div>31</div>
+                        <div style="color: var(--text-muted);">1</div>
+                        <div style="color: var(--text-muted);">2</div>
+                        <div style="color: var(--text-muted);">3</div>
+                        <div style="color: var(--text-muted);">4</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-list-section" style="margin-top: 8px; padding: 0 8px;">
+                <div class="section-header"
+                    style="display: flex; align-items: center; justify-content: space-between; padding: 8px; background-color: rgba(255,255,255,0.05); border-radius: 4px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
+                        <span style="font-size: 13px; font-weight: 600;">My calendars</span>
+                    </div>
+                    <span class="material-symbols-outlined"
+                        style="font-size: 18px; color: var(--text-secondary);">more_horiz</span>
+                </div>
+                <div class="calendar-items" style="padding-left: 8px; margin-top: 4px;">
+                    <div class="calendar-list-item">
+                        <span class="material-symbols-outlined checked"
+                            style="font-size: 20px; color: #4ecbcf;">check_circle</span>
+                        <span>Calendar</span>
+                    </div>
+                    <div class="calendar-list-item">
+                        <span class="calendar-radio"></span>
+                        <span>United States holidays</span>
+                    </div>
+                    <div class="calendar-list-item">
+                        <span class="calendar-radio"></span>
+                        <span>Birthdays</span>
+                    </div>
+                    <div class="calendar-list-item">
+                        <span class="calendar-radio"></span>
+                        <span>Holidays in India</span>
+                    </div>
+                </div>
+
+                <div class="section-header"
+                    style="display: flex; align-items: center; gap: 8px; padding: 8px; margin-top: 16px;">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
+                    <span style="font-size: 13px; font-weight: 600;">Groups</span>
+                </div>
+                <div class="calendar-items" style="padding-left: 8px; margin-top: 4px;">
+                    <div class="calendar-list-item">
+                        <span class="calendar-radio"></span>
+                        <span>Project Gamma</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; padding-left: 36px;">
+                    <a href="#" style="color: #a6a7e8; text-decoration: none; font-size: 12px; font-weight: 600;">Show
+                        selected</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area: Chat Panel mapped to Abdul Rafeeq S M -->
+        <main class="chat-area main-area" id="main-content-area">
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="mobile-back-btn" id="back-btn">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <div class="context-avatar-wrapper">
+                        <div class="context-avatar" id="current-avatar"
+                            style="background-image: url('https://ui-avatars.com/api/?name=Michael+Chen&background=random');">
+                        </div>
+                        <span class="status-indicator online"></span>
+                    </div>
+                    <div class="header-titles">
+                        <h1 id="current-name">Michael Chen</h1>
+                    </div>
+
+                    <div class="chat-tabs">
+                        <button class="chat-tab active" data-target="chat-view">Chat</button>
+                        <button class="chat-tab" data-target="shared-view">Shared</button>
+                        <button class="chat-tab" data-target="storyline-view">Storyline</button>
+                        <button class="chat-tab icon-tab"><span class="material-symbols-outlined"
+                                style="font-size: 16px;">add</span></button>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="action-dropdown-container">
+                        <button class="action-btn-dropdown" id="call-btn">
+                            <span class="material-symbols-outlined icon">call</span>
+                            <span class="material-symbols-outlined icon-small">expand_more</span>
+                        </button>
+                        <!-- Call Dropdown -->
+                        <div class="dropdown-menu" id="call-dropdown">
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">videocam</span> Video call
+                            </div>
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">call</span> Audio call
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-dropdown-container">
+                        <button class="action-btn-dropdown" id="group-add-btn">
+                            <span class="material-symbols-outlined icon">group_add</span>
+                        </button>
+                        <!-- Group Add Dropdown -->
+                        <div class="dropdown-menu dropdown-right" id="group-add-dropdown">
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">person_add</span> Add people
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <button class="action-btn-dropdown" title="Notes">
+                        <span class="material-symbols-outlined icon">edit_note</span>
+                    </button>
+
+                    <div class="action-dropdown-container">
+                        <button class="action-btn-dropdown" id="action-search-btn">
+                            <span class="material-symbols-outlined icon">search</span>
+                        </button>
+                        <!-- Search Dropdown -->
+                        <div class="dropdown-menu dropdown-right" id="action-search-dropdown"
+                            style="padding: 10px; width: 250px;">
+                            <input type="text" placeholder="Find in chat..."
+                                style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-surface); color: var(--text-primary); outline: none;">
+                        </div>
+                    </div>
+
+                    <div class="action-dropdown-container">
+                        <button class="action-btn-dropdown" id="more-btn">
+                            <span class="material-symbols-outlined icon">more_horiz</span>
+                        </button>
+                        <!-- More Options Dropdown -->
+                        <div class="dropdown-menu dropdown-right" id="more-dropdown">
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">event</span> Schedule meeting
+                            </div>
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">present_to_all</span> Screen sharing
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">mark_chat_unread</span> Mark as unread
+                            </div>
+                            <div class="dropdown-item dropdown-has-submenu">
+                                <span class="material-symbols-outlined">move_up</span> Move to
+                                <span class="material-symbols-outlined submenu-arrow">chevron_right</span>
+                            </div>
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">notifications_off</span> Mute
+                            </div>
+                            <div class="dropdown-item">
+                                <span class="material-symbols-outlined">link</span> Copy link
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item danger-item">
+                                <span class="material-symbols-outlined">delete</span> Remove chat history
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat View (Active by default) -->
+            <div class="content-view active-view" id="chat-view">
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Received Message Group -->
+                    <div class="message-group">
+                        <div class="message-meta-external" style="margin-bottom: 4px;">
+                            <div class="avatar msg-avatar"
+                                style="background-color: #d8b4e2; color: #000; font-size: 14px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;">
+                                CT
+                                <span class="status-indicator online" style="width: 10px; height: 10px;"></span>
+                            </div>
+                            <div class="msg-sender-info">
+                                <span class="msg-sender">Chris Taylor</span>
+                                <span class="msg-time">2/24 10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="message-bubble external-message"
+                            style="margin-left: 44px; padding: 8px 12px; max-width: 100%;">
+                            Understood, Alex.
+                            <div class="message-reactions"
+                                style="position: absolute; bottom: -12px; right: auto; left: 16px; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 2px 6px; display: flex; gap: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                                <span style="font-size: 14px;">👍</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 14px; color: var(--text-secondary);">add_reaction</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date Divider -->
+                    <div class="date-divider"
+                        style="display: flex; align-items: center; justify-content: center; margin: 16px 0; color: var(--text-muted); font-size: 11px;">
+                        Thursday, February 26
+                    </div>
+
+                    <!-- User's Sent Message -->
+                    <div class="message-group mine" style="width: 100%; max-width: 100%;">
+                        <div class="message-meta right-align" style="margin-bottom: 4px;">
+                            <span class="msg-time">2/26 6:46 AM</span>
+                        </div>
+                        <div class="message-bubble my-message"
+                            style="width: 100%; max-width: 100%; padding: 12px 16px;">
+                            Today I have a medical emergency and need to take my mother for a check-up, so I request to
+                            work from home today.
+                        </div>
+                    </div>
+
+                    <!-- Received Message Group -->
+                    <div class="message-group">
+                        <div class="message-meta-external" style="margin-bottom: 4px;">
+                            <div class="avatar msg-avatar"
+                                style="background-color: #d8b4e2; color: #000; font-size: 14px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;">
+                                CT
+                                <span class="status-indicator online" style="width: 10px; height: 10px;"></span>
+                            </div>
+                            <div class="msg-sender-info">
+                                <span class="msg-sender">Chris Taylor</span>
+                                <span class="msg-time">2/26 10:32 AM</span>
+                            </div>
+                        </div>
+                        <div class="message-bubble external-message"
+                            style="margin-left: 44px; padding: 8px 12px; max-width: 100%;">
+                            Sure thing, Alex.
+                        </div>
+                    </div>
+
+                    <!-- User's Sent Message -->
+                    <div class="message-group mine" style="width: 100%; max-width: 100%; align-items: flex-end;">
+                        <div class="message-meta right-align" style="margin-bottom: 4px;">
+                            <span class="msg-time">2/26 10:39 AM</span>
+                        </div>
+                        <div class="message-bubble my-message" style="max-width: 100%; padding: 12px 16px;">
+                            Thank you
+                        </div>
+                    </div>
+
+                    <!-- Date Divider -->
+                    <div class="date-divider"
+                        style="display: flex; align-items: center; justify-content: center; margin: 16px 0; color: var(--text-muted); font-size: 11px;">
+                        Yesterday
+                    </div>
+
+                    <!-- User's Sent Message -->
+                    <div class="message-group mine" style="width: 100%; max-width: 100%;">
+                        <div class="message-meta right-align" style="margin-bottom: 4px;">
+                            <span class="msg-time">Yesterday 9:19 AM</span>
+                        </div>
+                        <div class="message-bubble my-message"
+                            style="width: 100%; max-width: 100%; padding: 12px 16px;">
+                            I'm experiencing some connectivity issues this morning. I've informed the team and will try
+                            to resolve it as soon as possible.
+                            <div style="position: absolute; right: -24px; bottom: 8px; color: var(--accent-color);">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">visibility</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Received Message Group -->
+                    <div class="message-group" style="margin-bottom: 16px;">
+                        <div class="message-meta-external" style="margin-bottom: 4px;">
+                            <div class="avatar msg-avatar"
+                                style="background-color: #d8b4e2; color: #000; font-size: 14px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;">
+                                CT
+                                <span class="status-indicator online" style="width: 10px; height: 10px;"></span>
+                            </div>
+                            <div class="msg-sender-info">
+                                <span class="msg-sender">Chris Taylor</span>
+                                <span class="msg-time">Yesterday 9:47 AM</span>
+                            </div>
+                        </div>
+                        <div class="message-bubble external-message"
+                            style="margin-left: 44px; padding: 8px 12px; max-width: 100%;">
+                            No problem, keep us posted.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="chat-input-wrapper">
+                    <div class="chat-input-container">
+
+                        <!-- Expanded Rich Text Format Toolbar (Hidden by Default) -->
+                        <div class="format-toolbar" id="format-toolbar" style="display: none;">
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_bold</span></button>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_italic</span></button>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_underlined</span></button>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">strikethrough_s</span></button>
+                            <div class="divider-vertical"></div>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_color_text</span></button>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_size</span></button>
+                            <div class="divider-vertical"></div>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_list_bulleted</span></button>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_list_numbered</span></button>
+                            <button class="format-btn"><span
+                                    class="material-symbols-outlined">format_quote</span></button>
+                            <div class="divider-vertical"></div>
+                            <button class="format-btn"><span class="material-symbols-outlined">link</span></button>
+                            <button class="format-btn"><span class="material-symbols-outlined">code</span></button>
+                        </div>
+
+                        <input type="text" placeholder="Type a message" class="message-input" id="message-input">
+                        <div class="input-toolbar">
+                            <div class="toolbar-left">
+                                <button class="format-toggle-btn" id="format-toggle-btn">
+                                    <span class="material-symbols-outlined icon-small">format_ink_highlighter</span>
+                                </button>
+                                <span class="material-symbols-outlined icon-small">sentiment_satisfied</span>
+                                <span class="material-symbols-outlined icon-small">add_reaction</span>
+                                <span class="material-symbols-outlined icon-small">add</span>
+                            </div>
+                            <div class="toolbar-right">
+                                <span class="material-symbols-outlined icon-small send-icon" id="send-btn">send</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shared View -->
+            <div class="content-view" id="shared-view">
+                <div class="shared-header">
+                    <div class="shared-filters">
+                        <button class="shared-filter-btn active"><span class="material-symbols-outlined">schedule</span>
+                            Recent</button>
+                        <button class="shared-filter-btn"><span class="material-symbols-outlined">draft</span>
+                            Files</button>
+                        <button class="shared-filter-btn"><span class="material-symbols-outlined">language</span>
+                            Links</button>
+                    </div>
+                    <div class="shared-actions">
+                        <div class="search-box-light">
+                            <input type="text" placeholder="Filter by keyword">
+                        </div>
+                        <button class="upload-btn"><span class="material-symbols-outlined">upload</span> Upload</button>
+                    </div>
+                </div>
+                <div class="empty-state shared-empty">
+                    <div class="empty-state-icon">
+                        <img src="https://statics.teams.cdn.office.net/evergreen-assets/personalization/files-empty-state.png"
+                            alt="No shared content" style="width: 120px; margin-bottom: 16px;">
+                    </div>
+                    <h3>No content shared in this chat</h3>
+                    <p>Start sharing files or links in this chat, and they will appear here</p>
+                </div>
+            </div>
+
+            <!-- Storyline View -->
+            <div class="content-view" id="storyline-view">
+                <div class="storyline-scrollable">
+                    <div class="storyline-header-card">
+                        <div class="storyline-cover"
+                            style="background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);"></div>
+                        <div class="storyline-profile-section">
+                            <div class="storyline-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Michael+Chen&background=random"
+                                    alt="Profile">
+                            </div>
+                            <div class="storyline-info">
+                                <h2>Michael Chen</h2>
+                                <div class="storyline-stats">
+                                    <span>Followers 0</span>
+                                    <div class="stat-divider"></div>
+                                    <span>Following 0</span>
+                                    <div class="stat-divider"></div>
+                                    <span>Posts 0</span>
+                                </div>
+                            </div>
+                            <div class="storyline-actions">
+                                <span class="material-symbols-outlined icon">more_horiz</span>
+                                <button class="follow-btn">Follow storyline</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="storyline-tabs">
+                        <button class="s-tab active">Storyline</button>
+                        <button class="s-tab">Community</button>
+                        <button class="s-tab">All</button>
+                    </div>
+
+                    <div class="storyline-feed empty-state">
+                        <div class="feed-empty-content" style="display: flex; align-items: center; gap: 24px;">
+                            <img src="https://statics.teams.cdn.office.net/evergreen-assets/personalization/storyline-empty.png"
+                                alt="Empty Feed" style="width: 80px;">
+                            <div style="text-align: left;">
+                                <h3 style="margin-bottom: 4px;">Michael Chen has not posted to their storyline yet
+                                </h3>
+                                <p>Follow to get their updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Main Content Area: Calendar -->
+        <main class="main-area" id="calendar-main-area" style="display: none; flex-direction: column;">
+            <header class="chat-header" style="height: 48px; padding: 0 16px;">
+                <div class="header-left" style="gap: 0; align-items: center;">
+                    <button class="mobile-back-btn" id="calendar-mobile-toggle" style="background: transparent; border: none; color: var(--text-primary); cursor: pointer; display: none; align-items: center; justify-content: center; margin-right: 4px; padding: 4px;">
+                        <span class="material-symbols-outlined" style="font-size: 22px;">dock_to_left</span>
+                    </button>
+                    <div class="mobile-only" style="width: 1px; height: 20px; background-color: var(--border-color); margin: 0 12px 0 8px;"></div>
+                    <button class="filter-chip active" style="border-radius: 4px; padding: 4px 12px; display: flex; align-items: center; gap: 8px;">
+                        <span class="material-symbols-outlined mobile-only" style="font-size: 20px;">today</span>
+                        <span class="desktop-only" style="font-weight: 500;">Today</span>
+                    </button>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span class="material-symbols-outlined icon-small" id="week-prev"
+                            style="cursor: pointer;">chevron_left</span>
+                        <span class="material-symbols-outlined icon-small" id="week-next"
+                            style="cursor: pointer;">chevron_right</span>
+                    </div>
+                    <h1 id="date-range-display" style="font-size: 18px; font-weight: 600;">March 2-6, 2026</h1>
+                </div>
+                <div class="header-actions" style="gap: 8px;">
+                    <div class="dropdown-container">
+                        <button class="filter-chip" id="calendar-view-dropdown-btn"
+                            style="display: flex; align-items: center; gap: 6px; border-radius: 4px;">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">calendar_view_day</span>
+                            Work week <span class="material-symbols-outlined"
+                                style="font-size: 16px;">expand_more</span>
+                        </button>
+                        <div class="calendar-dropdown-menu" id="calendar-view-menu"
+                            style="display: none; position: absolute; top: 100%; right: 0; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 4px; z-index: 100; min-width: 220px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); padding: 4px 0;">
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 20px;">calendar_view_day</span>
+                                <span style="flex: 1;">Day</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                            <div class="dropdown-item active-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; background-color: var(--bg-surface-hover);">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">check</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 20px;">calendar_view_week</span>
+                                <span style="flex: 1;">Work week</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span style="width: 18px;"></span>
+                                <span class="material-symbols-outlined" style="font-size: 20px;">view_week</span>
+                                <span style="flex: 1;">Week</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span style="width: 18px;"></span>
+                                <span class="material-symbols-outlined" style="font-size: 20px;">calendar_month</span>
+                                <span style="flex: 1;">Month</span>
+                            </div>
+                            <div class="dropdown-divider"
+                                style="height: 1px; background-color: var(--border-color); margin: 6px 0;"></div>
+                            <div class="dropdown-item disabled"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; opacity: 0.5; cursor: default;">
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 20px;">check_box_outline_blank</span>
+                                <span style="flex: 1;">Split view</span>
+                            </div>
+                            <div class="dropdown-divider"
+                                style="height: 1px; background-color: var(--border-color); margin: 6px 0;"></div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">height</span>
+                                <span style="flex: 1;">Time scale</span>
+                                <span style="font-size: 13px; color: var(--text-secondary);">30 minutes</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">save</span>
+                                <span style="flex: 1;">Saved views</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown-container">
+                        <button class="filter-chip" id="calendar-filter-dropdown-btn"
+                            style="display: flex; align-items: center; gap: 6px; border-radius: 4px;">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">filter_list</span> Filter
+                            applied <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+                        </button>
+                        <div class="calendar-dropdown-menu" id="calendar-filter-menu"
+                            style="display: none; position: absolute; top: 100%; right: 0; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 4px; z-index: 100; min-width: 220px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); padding: 4px 0;">
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+                                <span style="flex: 1;">Clear filters</span>
+                            </div>
+                            <div class="dropdown-divider"
+                                style="height: 1px; background-color: var(--border-color); margin: 6px 0;"></div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; background-color: var(--accent-color); border-radius: 2px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px; color: #fff;">check</span>
+                                </div>
+                                <span style="flex: 1;">Appointments</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; background-color: var(--accent-color); border-radius: 2px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px; color: #fff;">check</span>
+                                </div>
+                                <span style="flex: 1;">Meetings</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; background-color: var(--accent-color); border-radius: 2px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px; color: #fff;">check</span>
+                                </div>
+                                <span style="flex: 1;">Poll holds</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; border: 1.5px solid var(--text-muted); border-radius: 2px;">
+                                </div>
+                                <span style="flex: 1;">Reservations</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                            <div class="dropdown-divider"
+                                style="height: 1px; background-color: var(--border-color); margin: 6px 0;"></div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; background-color: var(--accent-color); border-radius: 2px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px; color: #fff;">check</span>
+                                </div>
+                                <span style="flex: 1;">Categories</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; background-color: var(--accent-color); border-radius: 2px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px; color: #fff;">check</span>
+                                </div>
+                                <span style="flex: 1;">Show as</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; background-color: var(--accent-color); border-radius: 2px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px; color: #fff;">check</span>
+                                </div>
+                                <span style="flex: 1;">Recurrence</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 8px 16px;">
+                                <div
+                                    style="width: 16px; height: 16px; background-color: var(--accent-color); border-radius: 2px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px; color: #fff;">check</span>
+                                </div>
+                                <span style="flex: 1;">In-person</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 16px; opacity: 0.6;">chevron_right</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-container">
+                        <div
+                            style="display: flex; align-items: center; background-color: var(--accent-color); border-radius: 4px; border: 1px solid var(--accent-color);">
+                            <button class="filter-chip active" id="meet-now-btn"
+                                style="display: flex; align-items: center; gap: 6px; border: none; background: transparent; padding: 4px 8px; border-right: 1px solid rgba(255,255,255,0.2);">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">videocam</span>
+                                <span class="desktop-only" style="font-weight: 500;">Meet now</span>
+                            </button>
+                            <button id="meet-now-dropdown-btn"
+                                style="background: transparent; border: none; color: #fff; padding: 4px; display: flex; align-items: center; cursor: pointer;">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+                            </button>
+                        </div>
+                        <div class="calendar-dropdown-menu" id="meet-now-menu"
+                            style="display: none; position: absolute; top: 100%; right: 0; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 4px; z-index: 100; min-width: 160px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); padding: 4px 0;">
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">tag</span>
+                                <span style="flex: 1;">Join with an ID</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-container">
+                        <div
+                            style="display: flex; align-items: center; background-color: var(--accent-color); border-radius: 4px; border: 1px solid var(--accent-color);">
+                            <button class="filter-chip active" id="new-meeting-btn"
+                                style="display: flex; align-items: center; gap: 6px; border: none; background: transparent; padding: 4px 8px; border-right: 1px solid rgba(255,255,255,0.2);">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                                <span class="desktop-only" style="font-weight: 500;">New meeting</span>
+                            </button>
+                            <button id="new-meeting-dropdown-btn"
+                                style="background: transparent; border: none; color: #fff; padding: 4px; display: flex; align-items: center; cursor: pointer;">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+                            </button>
+                        </div>
+                        <div class="calendar-dropdown-menu" id="new-meeting-menu"
+                            style="display: none; position: absolute; top: 100%; right: 0; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 4px; z-index: 100; min-width: 220px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); padding: 4px 0;">
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">event</span>
+                                <span style="flex: 1;">Event</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">groups</span>
+                                <span style="flex: 1; color: var(--accent-color);">Channel meeting</span>
+                            </div>
+                            <div class="dropdown-divider"
+                                style="height: 1px; background-color: var(--border-color); margin: 6px 0;"></div>
+                            <div
+                                style="padding: 8px 16px; font-size: 12px; color: var(--text-secondary); font-weight: 600;">
+                                Organization templates</div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">co_present</span>
+                                <span style="flex: 1;">Webinar</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">campaign</span>
+                                <span style="flex: 1;">Town hall</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">personal_video</span>
+                                <span style="flex: 1;">Virtual appointment</span>
+                            </div>
+                            <div class="dropdown-item"
+                                style="display: flex; align-items: center; gap: 12px; padding: 10px 16px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">sensors</span>
+                                <span style="flex: 1;">Live Event</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="calendar-header-grid"
+                style="display: grid; grid-template-columns: 60px repeat(5, 1fr); border-bottom: 1px solid var(--border-color); background-color: var(--bg-app);">
+                <div class="time-corner"></div>
+                <div class="day-header" id="day-header-1"
+                    style="padding: 12px; text-align: center; border-right: 1px solid var(--border-color);">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Mon</div>
+                    <div id="day-1-num" style="font-size: 20px;">2</div>
+                </div>
+                <div class="day-header" id="day-header-2"
+                    style="padding: 12px; text-align: center; border-right: 1px solid var(--border-color);">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Tue</div>
+                    <div id="day-2-num" style="font-size: 20px;">3</div>
+                </div>
+                <div class="day-header" id="day-header-3"
+                    style="padding: 12px; text-align: center; border-right: 1px solid var(--border-color);">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Wed</div>
+                    <div id="day-3-num" style="font-size: 20px;">4</div>
+                </div>
+                <div class="day-header" id="day-header-4"
+                    style="padding: 12px; text-align: center; border-right: 1px solid var(--border-color);">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Thu</div>
+                    <div id="day-4-num" style="font-size: 20px;">5</div>
+                    <div id="today-indicator"
+                        style="width: 100%; height: 2px; background-color: var(--accent-color); margin-top: 4px;">
+                    </div>
+                </div>
+                <div class="day-header" id="day-header-5" style="padding: 12px; text-align: center;">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Fri</div>
+                    <div id="day-5-num" style="font-size: 20px;">6</div>
+                </div>
+            </div>
+
+            <div class="calendar-body-scroll"
+                style="flex: 1; overflow-y: auto; position: relative; background-color: var(--bg-app);">
+                <div class="calendar-grid-container"
+                    style="display: grid; grid-template-columns: 60px repeat(5, 1fr); grid-auto-rows: 60px; min-height: 840px;">
+                    <!-- Hours labels and horizontal lines -->
+                    <!-- Time Labels -->
+                    <div class="time-label" style="grid-row: 1; grid-column: 1;">8 AM</div>
+                    <div class="time-label" style="grid-row: 2; grid-column: 1;">9 AM</div>
+                    <div class="time-label" style="grid-row: 3; grid-column: 1;">10 AM</div>
+                    <div class="time-label" style="grid-row: 4; grid-column: 1;">11 AM</div>
+                    <div class="time-label" style="grid-row: 5; grid-column: 1;">12 PM</div>
+                    <div class="time-label" style="grid-row: 6; grid-column: 1;">1 PM</div>
+                    <div class="time-label" style="grid-row: 7; grid-column: 1;">2 PM</div>
+                    <div class="time-label" style="grid-row: 8; grid-column: 1;">3 PM</div>
+                    <div class="time-label" style="grid-row: 9; grid-column: 1;">4 PM</div>
+                    <div class="time-label" style="grid-row: 10; grid-column: 1;">5 PM</div>
+                    <div class="time-label" style="grid-row: 11; grid-column: 1;">6 PM</div>
+                    <div class="time-label" style="grid-row: 12; grid-column: 1;">7 PM</div>
+
+                    <!-- Background Grid Cells (5 Columns x 12 Rows) -->
+                    <!-- This allows the CSS border logic to create the grid lines -->
+                    <div style="grid-row: 1; grid-column: 2;"></div>
+                    <div style="grid-row: 1; grid-column: 3;"></div>
+                    <div style="grid-row: 1; grid-column: 4;"></div>
+                    <div style="grid-row: 1; grid-column: 5;"></div>
+                    <div style="grid-row: 1; grid-column: 6;"></div>
+                    <div style="grid-row: 2; grid-column: 2;"></div>
+                    <div style="grid-row: 2; grid-column: 3;"></div>
+                    <div style="grid-row: 2; grid-column: 4;"></div>
+                    <div style="grid-row: 2; grid-column: 5;"></div>
+                    <div style="grid-row: 2; grid-column: 6;"></div>
+                    <div style="grid-row: 3; grid-column: 2;"></div>
+                    <div style="grid-row: 3; grid-column: 3;"></div>
+                    <div style="grid-row: 3; grid-column: 4;"></div>
+                    <div style="grid-row: 3; grid-column: 5;"></div>
+                    <div style="grid-row: 3; grid-column: 6;"></div>
+                    <div style="grid-row: 4; grid-column: 2;"></div>
+                    <div style="grid-row: 4; grid-column: 3;"></div>
+                    <div style="grid-row: 4; grid-column: 4;"></div>
+                    <div style="grid-row: 4; grid-column: 5;"></div>
+                    <div style="grid-row: 4; grid-column: 6;"></div>
+                    <div style="grid-row: 5; grid-column: 2;"></div>
+                    <div style="grid-row: 5; grid-column: 3;"></div>
+                    <div style="grid-row: 5; grid-column: 4;"></div>
+                    <div style="grid-row: 5; grid-column: 5;"></div>
+                    <div style="grid-row: 5; grid-column: 6;"></div>
+                    <div style="grid-row: 6; grid-column: 2;"></div>
+                    <div style="grid-row: 6; grid-column: 3;"></div>
+                    <div style="grid-row: 6; grid-column: 4;"></div>
+                    <div style="grid-row: 6; grid-column: 5;"></div>
+                    <div style="grid-row: 6; grid-column: 6;"></div>
+                    <div style="grid-row: 7; grid-column: 2;"></div>
+                    <div style="grid-row: 7; grid-column: 3;"></div>
+                    <div style="grid-row: 7; grid-column: 4;"></div>
+                    <div style="grid-row: 7; grid-column: 5;"></div>
+                    <div style="grid-row: 7; grid-column: 6;"></div>
+                    <div style="grid-row: 8; grid-column: 2;"></div>
+                    <div style="grid-row: 8; grid-column: 3;"></div>
+                    <div style="grid-row: 8; grid-column: 4;"></div>
+                    <div style="grid-row: 8; grid-column: 5;"></div>
+                    <div style="grid-row: 8; grid-column: 6;"></div>
+                    <div style="grid-row: 9; grid-column: 2;"></div>
+                    <div style="grid-row: 9; grid-column: 3;"></div>
+                    <div style="grid-row: 9; grid-column: 4;"></div>
+                    <div style="grid-row: 9; grid-column: 5;"></div>
+                    <div style="grid-row: 9; grid-column: 6;"></div>
+                    <div style="grid-row: 10; grid-column: 2;"></div>
+                    <div style="grid-row: 10; grid-column: 3;"></div>
+                    <div style="grid-row: 10; grid-column: 4;"></div>
+                    <div style="grid-row: 10; grid-column: 5;"></div>
+                    <div style="grid-row: 10; grid-column: 6;"></div>
+                    <div style="grid-row: 11; grid-column: 2;"></div>
+                    <div style="grid-row: 11; grid-column: 3;"></div>
+                    <div style="grid-row: 11; grid-column: 4;"></div>
+                    <div style="grid-row: 11; grid-column: 5;"></div>
+                    <div style="grid-row: 11; grid-column: 6;"></div>
+                    <div style="grid-row: 12; grid-column: 2;"></div>
+                    <div style="grid-row: 12; grid-column: 3;"></div>
+                    <div style="grid-row: 12; grid-column: 4;"></div>
+                    <div style="grid-row: 12; grid-column: 5;"></div>
+                    <div style="grid-row: 12; grid-column: 6;"></div>
+
+                    <!-- Events Overlay (Absolute positioned relative to container) -->
+                    <div class="calendar-events-layer" id="calendar-events-layer"
+                        style="grid-row: 1 / 13; grid-column: 2 / 7; position: relative; pointer-events: none;">
+                        <!-- Events will be populated by script.js -->
+                    </div>
+
+                    <!-- Current Time Indicator (Red Line) - Dynamic -->
+                    <div id="current-time-marker" class="current-time-marker"
+                        style="position: absolute; top: 345px; left: -60px; right: 0; height: 1px; background-color: #d13438; z-index: 10; display: none;">
+                        <div
+                            style="position: absolute; left: 0; top: -5px; width: 10px; height: 10px; border-radius: 50%; background-color: #d13438;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Calls View -->
+
+        <!-- Teams View -->
+        <div class="app-body content-view" id="teams-view" style="display: none; flex: 1; overflow: hidden;">
+            <aside class="panel-sidebar" id="teams-sidebar"
+                style="width: 280px; display: flex; flex-direction: column; background-color: var(--bg-surface);">
+                <div class="panel-header"
+                    style="height: 48px; padding: 0 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+                    <h2 style="font-size: 18px; font-weight: 700; color: #fff;">Teams</h2>
+                    <span class="material-symbols-outlined icon" style="font-size: 20px;">filter_list</span>
+                </div>
+                <div class="sidebar-content" style="flex: 1; overflow-y: auto; padding: 12px 0;">
+                    <div class="team-item active"
+                        style="padding: 10px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; background-color: var(--bg-surface-hover);">
+                        <div
+                            style="width: 32px; height: 32px; background-color: #5b5fc7; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px;">
+                            DT</div>
+                        <span style="font-size: 14px; font-weight: 600;">Design Team</span>
+                    </div>
+                    <div style="padding-left: 20px; border-left: 2px solid var(--accent-color); margin-top: 4px;">
+                        <div
+                            style="padding: 8px 10px; font-size: 13px; color: #fff; font-weight: 600; cursor: pointer;">
+                            General</div>
+                        <div style="padding: 8px 10px; font-size: 13px; color: var(--text-secondary); cursor: pointer;">
+                            Resources</div>
+                        <div style="padding: 8px 10px; font-size: 13px; color: var(--text-secondary); cursor: pointer;">
+                            Meeting Minutes</div>
+                    </div>
+                    <div class="team-item"
+                        style="padding: 10px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; margin-top: 10px;">
+                        <div
+                            style="width: 32px; height: 32px; background-color: #238636; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px;">
+                            M</div>
+                        <span style="font-size: 14px; font-weight: 400; color: var(--text-secondary);">Marketing</span>
+                    </div>
+                </div>
+            </aside>
+            <main class="main-area"
+                style="flex: 1; display: flex; flex-direction: column; background-color: var(--bg-app);">
+                <header class="chat-header"
+                    style="height: 48px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 20px; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <button class="mobile-back-btn" id="teams-back-btn" style="background: transparent; border: none; color: var(--text-primary); cursor: pointer;">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                        </button>
+                        <h3 style="font-size: 14px; font-weight: 700;">General</h3>
+                        <div class="chat-tabs" style="margin-left: 12px;">
+                            <button class="chat-tab active">Posts</button>
+                            <button class="chat-tab">Files</button>
+                            <button class="chat-tab">Wiki</button>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <span class="material-symbols-outlined icon">videocam</span>
+                        <span class="material-symbols-outlined icon">info</span>
+                    </div>
+                </header>
+                <div class="teams-posts-container" style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 24px;">
+                    <!-- Sample Post 1 -->
+                    <div class="team-post-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div class="avatar" style="background-color: #f27294; width: 32px; height: 32px; font-size: 12px; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: #000;">MC</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 14px;">Michael Chen</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Yesterday 4:30 PM</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 14px; line-height: 1.5; margin-bottom: 16px;">
+                            Hey @Design Team, I've uploaded the latest mobile mockups for Project Gamma. Please review the navigation flow when you have a chance.
+                        </div>
+                        <div style="background-color: var(--bg-app); border: 1px solid var(--border-color); border-radius: 4px; padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                            <span class="material-symbols-outlined" style="color: #ffb900;">description</span>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; font-size: 13px;">Project_Gamma_v2.fig</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">Figma Layout • 12 MB</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 12px; display: flex; gap: 20px;">
+                            <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); cursor: pointer;"><span class="material-symbols-outlined" style="font-size: 18px;">thumb_up</span> Like</div>
+                            <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); cursor: pointer;"><span class="material-symbols-outlined" style="font-size: 18px;">reply</span> Reply</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- OneDrive View -->
+        <div class="app-body content-view" id="onedrive-view" style="display: none; flex: 1; overflow: hidden;">
+            <aside class="panel-sidebar"
+                style="width: 280px; display: flex; flex-direction: column; background-color: var(--bg-surface);">
+                <div class="panel-header"
+                    style="height: 48px; padding: 0 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center;">
+                    <h2 style="font-size: 18px; font-weight: 700; color: #fff;">OneDrive</h2>
+                </div>
+                <div class="sidebar-content" style="flex: 1; padding: 12px 0;">
+                    <div
+                        style="padding: 10px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #fff; background-color: rgba(255,255,255,0.05);">
+                        <span class="material-symbols-outlined"
+                            style="font-size: 20px; color: var(--accent-color);">home</span>
+                        <span style="font-size: 13px; font-weight: 600;">Home</span>
+                    </div>
+                    <div
+                        style="padding: 10px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--text-secondary);">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">description</span>
+                        <span style="font-size: 13px;">My files</span>
+                    </div>
+                    <div
+                        style="padding: 10px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--text-secondary);">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">schedule</span>
+                        <span style="font-size: 13px;">Recent</span>
+                    </div>
+                    <div
+                        style="padding: 10px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--text-secondary);">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">share</span>
+                        <span style="font-size: 13px;">Shared</span>
+                    </div>
+                </div>
+            </aside>
+            <main class="main-area"
+                style="flex: 1; display: flex; flex-direction: column; background-color: var(--bg-app); padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                    <button class="mobile-back-btn" id="onedrive-back-btn" style="background: transparent; border: none; color: var(--text-primary); cursor: pointer;">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <h1 style="font-size: 24px; font-weight: 700;">Home</h1>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="onedrive-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; cursor: pointer; transition: background-color 0.2s;">
+                        <span class="material-symbols-outlined" style="font-size: 48px; color: #ffb900; margin-bottom: 12px;">folder</span>
+                        <div style="font-weight: 600; font-size: 14px;">Project Gamma</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">2 files • 2 days ago</div>
+                    </div>
+                    <div class="onedrive-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; cursor: pointer; transition: background-color 0.2s;">
+                        <span class="material-symbols-outlined" style="font-size: 48px; color: #0078d4; margin-bottom: 12px;">description</span>
+                        <div style="font-weight: 600; font-size: 14px;">Design_Spec.docx</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Shared • 1 hour ago</div>
+                    </div>
+                    <div class="onedrive-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; cursor: pointer;">
+                        <span class="material-symbols-outlined" style="font-size: 48px; color: #1d6f42; margin-bottom: 12px;">article</span>
+                        <div style="font-weight: 600; font-size: 14px;">Budget_Q1.xlsx</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Only you • 5 hours ago</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Copilot View -->
+        <div class="app-body content-view" id="copilot-view"
+            style="display: none; flex: 1; overflow: hidden; background-color: var(--bg-app);">
+            <main class="main-area"
+                style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 40px; position: relative;">
+                <button class="mobile-back-btn" id="copilot-back-btn" style="position: absolute; top: 16px; left: 16px; background: transparent; border: none; color: var(--text-primary); cursor: pointer;">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <div
+                    style="max-width: 800px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+                    <div style="text-align: center;">
+                        <span class="material-symbols-outlined"
+                            style="font-size: 64px; color: var(--accent-color); margin-bottom: 16px;">diamond</span>
+                        <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 8px;">Hi, I'm Copilot</h1>
+                        <p style="font-size: 16px; color: var(--text-secondary);">Your AI assistant for a more
+                            productive day.</p>
+                    </div>
+                    <div
+                        style="width: 100%; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                        <input type="text" placeholder="Ask me anything..."
+                            style="flex: 1; background: transparent; border: none; padding: 12px; color: #fff; font-size: 16px; outline: none;">
+                        <button
+                            style="background-color: var(--accent-color); color: #fff; border: none; border-radius: 4px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                        <div
+                            style="background-color: var(--bg-surface-hover); padding: 10px 20px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1px solid var(--border-color);">
+                            "Summarize my recent emails"</div>
+                        <div
+                            style="background-color: var(--bg-surface-hover); padding: 10px 20px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1px solid var(--border-color);">
+                            "Find files about Project Gamma"</div>
+                        <div
+                            style="background-color: var(--bg-surface-hover); padding: 10px 20px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1px solid var(--border-color);">
+                            "Draft a team announcement"</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Apps View -->
+        <div class="app-body content-view" id="apps-view" style="display: none; flex: 1; overflow: hidden; background-color: var(--bg-app); flex-direction: column;">
+            <header class="chat-header" style="height: 48px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 20px;">
+                <button class="mobile-back-btn" id="apps-back-btn" style="background: transparent; border: none; color: var(--text-primary); cursor: pointer; margin-right: 12px;">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h2 style="font-size: 18px; font-weight: 700;">Apps</h2>
+            </header>
+            <main class="main-area" style="flex: 1; padding: 32px; overflow-y: auto;">
+                <div style="max-width: 1000px; margin: 0 auto;">
+                    <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 24px;">Explore apps</h1>
+                    <div class="apps-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px;">
+                        <div class="app-store-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; text-align: center; cursor: pointer; transition: transform 0.2s;">
+                            <img src="https://statics.teams.cdn.office.net/evergreen-assets/personalization/apps/excel.png" alt="Excel" style="width: 48px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Excel</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Productivity</div>
+                        </div>
+                        <div class="app-store-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; text-align: center; cursor: pointer;">
+                            <img src="https://statics.teams.cdn.office.net/evergreen-assets/personalization/apps/word.png" alt="Word" style="width: 48px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Word</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Productivity</div>
+                        </div>
+                        <div class="app-store-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; text-align: center; cursor: pointer;">
+                            <img src="https://statics.teams.cdn.office.net/evergreen-assets/personalization/apps/powerpoint.png" alt="PowerPoint" style="width: 48px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">PowerPoint</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Productivity</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div class="app-body content-view" id="calls-view" style="display: none; flex: 1; overflow: hidden;">
+            <aside class="panel-sidebar" id="calls-sidebar"
+                style="width: 280px; display: flex; flex-direction: column;">
+                <div class="sidebar-header"
+                    style="height: 48px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 20px; gap: 10px;">
+                    <span class="material-symbols-outlined"
+                        style="background-color: var(--accent-color); color: #fff; padding: 3px; border-radius: 4px; font-size: 16px;">call</span>
+                    <h2 style="font-size: 14px; font-weight: 600; color: #fff; margin-right: 4px;">Calls</h2>
+                    <div
+                        style="position: relative; height: 100%; display: flex; align-items: center; margin-left: 4px;">
+                        <span
+                            style="font-size: 13px; color: var(--text-primary); font-weight: 600; cursor: pointer; padding: 0 8px; height: 100%; display: flex; align-items: center; border-bottom: 2px solid var(--accent-color); transform: translateY(1px);">Personal</span>
+                    </div>
+                </div>
+                <div style="padding: 16px 20px;">
+                    <div
+                        style="background-color: var(--bg-input); border-radius: 4px; padding: 2px; margin-bottom: 12px;">
+                        <input type="text" placeholder="Type a name"
+                            style="width: 100%; background: transparent; border: none; padding: 8px 12px; color: #fff; font-size: 13px; outline: none;">
+                    </div>
+                    <button
+                        style="width: 100%; background-color: #2d2c2c; color: var(--text-muted); border: none; border-radius: 4px; padding: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: default;">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">call</span> Call
+                    </button>
+                </div>
+                <div class="sidebar-content" style="flex: 1;"></div>
+                <div class="sidebar-footer" style="padding: 12px; border-top: 1px solid var(--border-color);">
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; padding: 8px; cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="material-symbols-outlined"
+                                style="font-size: 18px; color: var(--text-primary);">settings_phone</span>
+                            <span style="font-size: 13px;">Don't forward</span>
+                        </div>
+                        <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; padding: 8px; cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="material-symbols-outlined"
+                                style="font-size: 18px; color: var(--text-primary);">settings</span>
+                            <span style="font-size: 13px;">Custom Setup</span>
+                        </div>
+                        <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main id="calls-main-area" class="main-area"
+                style="flex: 1; display: flex; flex-direction: column; background-color: var(--bg-app);">
+                <header class="chat-header"
+                    style="height: 48px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0;">
+                    <div
+                        style="width: 70%; height: 100%; display: flex; align-items: center; padding: 0 20px; border-right: 1px solid var(--border-color);">
+                        <button class="mobile-back-btn" id="calls-back-btn" style="background: transparent; border: none; color: var(--text-primary); cursor: pointer; margin-right: 12px; align-items: center;">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                        </button>
+                        <div style="display: flex; align-items: center; gap: 4px; cursor: pointer; margin-right: 16px;">
+                            <span class="material-symbols-outlined"
+                                style="font-size: 18px; color: var(--text-primary);">arrow_drop_down</span>
+                            <h3 style="font-size: 14px; font-weight: 600; color: #fff;">History</h3>
+                        </div>
+                        <div class="filter-chips" style="display: flex; align-items: center; gap: 6px;">
+                            <div class="filter-chip active" onclick="setHistoryFilter('All')">All</div>
+                            <div class="filter-chip" onclick="setHistoryFilter('Missed')">Missed</div>
+                            <div class="filter-chip" onclick="setHistoryFilter('Incoming')">Incoming</div>
+                            <div class="filter-chip" onclick="setHistoryFilter('Outgoing')">Outgoing</div>
+                            <div class="filter-chip" onclick="setHistoryFilter('Voicemail')">Voicemail</div>
+                        </div>
+                        <div style="flex: 1;"></div>
+                        <span class="material-symbols-outlined icon"
+                            style="font-size: 18px; color: var(--text-muted); cursor: pointer; margin-right: 10px;">filter_list</span>
+                    </div>
+                    <div
+                        style="width: 30%; height: 100%; display: flex; align-items: center; padding: 0 20px; justify-content: space-between;">
+                        <h3 style="font-size: 14px; font-weight: 600; color: #fff;">Speed dial</h3>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="material-symbols-outlined icon"
+                                style="font-size: 18px; color: #a19f9d; cursor: pointer;">group_add</span>
+                            <button
+                                style="background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 4px; padding: 4px 10px; font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;">
+                                View contacts <span class="material-symbols-outlined"
+                                    style="font-size: 14px;">open_in_new</span>
+                            </button>
+                            <span class="material-symbols-outlined"
+                                style="cursor: pointer; color: var(--accent-color); font-size: 18px;">more_horiz</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div style="flex: 1; display: flex; overflow: hidden;">
+                    <!-- Left Pane: History -->
+                    <div id="calls-history-pane"
+                        style="width: 70%; display: flex; flex-direction: column; border-right: 1px solid var(--border-color);">
+
+                        <div id="history-list" style="flex: 1; overflow-y: auto;">
+                            <!-- History items populated by JS -->
+                        </div>
+
+                        <div id="voicemail-empty-state"
+                            style="display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px;">
+                            <div
+                                style="width: 120px; height: 120px; background-color: var(--bg-surface-hover); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 64px; color: var(--text-muted);">voicemail</span>
+                            </div>
+                            <p style="color: var(--text-secondary);">You currently have no voicemail messages.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Pane: Speed Dial -->
+                    <div id="calls-speed-dial-pane"
+                        style="width: 30%; display: flex; flex-direction: column; padding: 24px;">
+
+                        <div
+                            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                            <div style="position: relative; margin-bottom: 40px;">
+                                <div
+                                    style="width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(59,58,57,0.4) 0%, transparent 70%); display: flex; align-items: center; justify-content: center;">
+                                    <div
+                                        style="width: 100px; height: 100px; background-color: #f89691; border-radius: 50%; position: relative; overflow: hidden;">
+                                        <div
+                                            style="width: 30px; height: 30px; background-color: #3d2b24; border-radius: 50%; position: absolute; left: 35px; top: 15px;">
+                                        </div>
+                                        <div
+                                            style="width: 60px; height: 40px; background-color: #ffb8b4; border-radius: 30% 30% 0 0; position: absolute; bottom: 0; left: 20px;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="position: absolute; right: -10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; background-color: var(--accent-color); display: flex; align-items: center; justify-content: center; border: 4px solid var(--bg-app); box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+                                    <span class="material-symbols-outlined"
+                                        style="color: #fff; font-size: 24px; font-weight: bold;">add</span>
+                                </div>
+                                <div
+                                    style="position: absolute; right: 15px; bottom: 5px; width: 34px; height: 34px; border-radius: 50%; background-color: #d1d2f9; display: flex; align-items: center; justify-content: center; border: 4px solid var(--bg-app);">
+                                    <span class="material-symbols-outlined"
+                                        style="color: var(--accent-color); font-size: 20px;">person</span>
+                                </div>
+                            </div>
+
+                            <p style="font-size: 14px; font-weight: 500; color: #fff; margin-bottom: 12px;">Add people
+                                to
+                                speed dial for quick access.</p>
+                            <button id="add-speed-dial-btn"
+                                style="background-color: #000; color: #fff; border: 1px solid #444; border-radius: 4px; padding: 6px 20px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">person_add</span> Add
+                            </button>
+                        </div>
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- New Meeting Modal -->
+    <div id="new-meeting-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center;">
+        <div
+            style="background-color: var(--bg-surface); width: 600px; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); overflow: hidden;">
+            <div
+                style="padding: 16px 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 18px; font-weight: 600;">New meeting</h2>
+                <span class="material-symbols-outlined" style="cursor: pointer;"
+                    onclick="document.getElementById('new-meeting-modal').style.display='none'">close</span>
+            </div>
+            <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+                <input type="text" placeholder="Add title"
+                    style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border-color); padding: 12px 0; color: #fff; font-size: 20px; outline: none;">
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <span class="material-symbols-outlined icon-small">person_add</span>
+                    <input type="text" placeholder="Add required attendees"
+                        style="flex: 1; background: transparent; border: none; padding: 8px 0; color: #fff; outline: none;">
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <span class="material-symbols-outlined icon-small">schedule</span>
+                    <span>March 6, 2026 10:30 AM - 11:00 AM</span>
+                </div>
+                <textarea placeholder="Add a description"
+                    style="width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 4px; padding: 12px; color: #fff; min-height: 100px; outline: none;"></textarea>
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px;">
+                    <button onclick="document.getElementById('new-meeting-modal').style.display='none'"
+                        style="padding: 8px 20px; background: transparent; border: 1px solid var(--border-color); color: #fff; border-radius: 4px; cursor: pointer;">Cancel</button>
+                    <button
+                        style="padding: 8px 20px; background-color: var(--accent-color); border: none; color: #fff; border-radius: 4px; font-weight: 600; cursor: pointer;">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Speed Dial Modal -->
+    <div id="speed-dial-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center;">
+        <div
+            style="background-color: var(--bg-surface); width: 440px; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); overflow: hidden;">
+            <div
+                style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 18px; font-weight: 600;">Add to speed dial</h2>
+                <span class="material-symbols-outlined" style="cursor: pointer; font-size: 20px;"
+                    id="close-modal-x">close</span>
+            </div>
+            <div style="padding: 24px;">
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">Type a name or number</p>
+                <input type="text" placeholder="Choose a contact"
+                    style="width: 100%; background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: 4px; padding: 10px; color: #fff; margin-bottom: 24px; outline: none; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='var(--accent-color)'"
+                    onblur="this.style.borderColor='var(--border-color)'">
+                <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                    <button id="cancel-modal-btn"
+                        style="padding: 8px 20px; background: transparent; border: 1px solid var(--border-color); color: #fff; border-radius: 4px; font-size: 13px; cursor: pointer;">Cancel</button>
+                    <button
+                        style="padding: 8px 20px; background-color: var(--accent-color); border: none; color: #fff; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer;">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
